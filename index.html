@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Start — СТО в Алматы, Бостандыкский район</title>
+<meta name="description" content="СТО в Бостандыкском районе: кузовной ремонт и покраска, ходовая часть, автозвук и шумоизоляция, автоэлектрика и компьютерная диагностика. Адрес: Алматы, улица Катаева, 156. Телефон +7 775 555 75 20. Рейтинг 2ГИС 4,8.">
+<link rel="canonical" href="https://pro100site.github.io/master-start/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Master Start — СТО в Алматы">
+<meta property="og:description" content="СТО в Бостандыкском районе: кузовной ремонт и покраска, ходовая часть, автозвук и шумоизоляция, автоэлектрика и компьютерная диагностика.">
+<meta property="og:url" content="https://pro100site.github.io/master-start/">
+<meta property="og:image" content="https://pro100site.github.io/master-start/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&family=Public+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --paper:#F1EFE8; --card:#FBFAF6; --ink:#14171A; --ink2:#2A2F33;
+  --olive:#55663C; --olive-d:#3E4B2B; --metal:#C7CABF; --mut:#5E6259;
+  --tape:#E4DFCC;
+  --text:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head:"Chivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);
+  font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:52px;min-width:0;padding:0 18px;border-radius:4px;border:1px solid var(--ink);
+  font-family:var(--head);font-weight:700;font-size:.95rem;text-decoration:none;
+  background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.btn-primary{background:var(--olive);border-color:var(--olive);color:#fff}
+.btn-primary:hover{background:var(--olive-d)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+
+/* ---- шапка-рейка ---- */
+.rail{position:sticky;top:0;z-index:50;background:rgba(241,239,232,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--metal)}
+.rail-in{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:block;font-family:var(--head);font-weight:800;font-size:1.06rem;
+  letter-spacing:.01em;text-transform:uppercase;text-decoration:none;line-height:1;white-space:nowrap}
+.brand span{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;
+  color:var(--mut);font-weight:400;margin-top:5px;text-transform:uppercase}
+.rail .sp{flex:1 1 auto;min-width:0}
+.rail-tel{display:none}
+.rail-wa{display:none}
+@media (min-width:560px){ .brand span{display:block} }
+@media (max-width:559px){ .brand span{display:none} }
+@media (min-width:760px){
+  .rail-tel{display:block;font-family:var(--mono);font-size:.8rem;text-decoration:none;
+    letter-spacing:.02em;color:var(--ink2);white-space:nowrap}
+  .rail-wa{display:inline-flex;min-height:38px;padding:0 14px;font-size:.8rem}
+}
+
+/* ---- hero ---- */
+.hero{padding:26px 0 0}
+.hero-grid{display:grid;gap:22px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);
+  border:1px solid var(--olive);border-radius:2px;padding:5px 9px}
+h1{font-size:clamp(2.15rem,9.4vw,4.2rem);margin:16px 0 0;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--olive)}
+.lead{margin-top:16px;max-width:38ch;color:var(--ink2);font-size:1rem}
+.hero-fig{position:relative;overflow:hidden;border-radius:6px;background:#ddd;
+  aspect-ratio:4/5;margin-top:6px}
+.hero-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;left:12px;right:12px;bottom:12px;display:flex;
+  align-items:center;gap:12px;padding:10px 12px;border-radius:4px;
+  background:rgba(20,23,26,.82);color:#F1EFE8;backdrop-filter:blur(6px)}
+.hero-badge b{font-family:var(--head);font-size:1.5rem;line-height:1}
+.hero-badge i{font-family:var(--mono);font-style:normal;font-size:.62rem;
+  letter-spacing:.12em;text-transform:uppercase;opacity:.78;display:block;margin-top:3px}
+.hero-badge .sep{width:1px;align-self:stretch;background:rgba(241,239,232,.28)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--metal);
+  border:1px solid var(--metal);margin-top:24px}
+.spec div{background:var(--paper);padding:12px 12px 13px;min-width:0}
+.spec b{display:block;font-family:var(--mono);font-size:.92rem;letter-spacing:0;line-height:1.3}
+.spec span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mut);margin-top:5px}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:40px;align-items:start}
+  .hero-fig{aspect-ratio:3/4;margin-top:0}
+  .spec{grid-template-columns:repeat(4,1fr)}
+  .lead{font-size:1.08rem}
+}
+
+/* ---- услуги-полосы ---- */
+section{padding:52px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;
+  border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sec-head h2{font-size:clamp(1.6rem,6.4vw,2.7rem);text-transform:uppercase}
+.sec-head p{max-width:34ch;color:var(--mut);font-size:.92rem}
+.rows{margin-top:0;border-bottom:1px solid var(--metal)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  padding:18px 4px;border-top:1px solid var(--metal);text-decoration:none;
+  transition:background .15s,padding .15s}
+.row:first-child{border-top:0}
+.row:hover{background:var(--card)}
+.row .n{font-family:var(--mono);font-size:.78rem;color:var(--olive);width:2.2em}
+.row b{display:block;font-family:var(--head);font-weight:700;font-size:1.12rem;line-height:1.15}
+.row small{display:block;color:var(--mut);font-size:.85rem;margin-top:4px}
+.row .go{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--olive);
+  white-space:nowrap}
+@media (min-width:760px){
+  .row{gap:22px;padding:24px 8px}
+  .row b{font-size:1.5rem}
+  .row small{font-size:.95rem}
+}
+
+/* ---- галерея ---- */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.gal figure{position:relative;margin:0;overflow:hidden;border-radius:4px;background:#ddd;aspect-ratio:16/11}
+.gal figure.wide{grid-column:1/-1;aspect-ratio:16/9}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:#F1EFE8;background:linear-gradient(to top,rgba(20,23,26,.72),transparent)}
+@media (min-width:900px){ .gal{grid-template-columns:2fr 1fr 1fr} .gal figure.wide{grid-column:auto;aspect-ratio:16/11} }
+
+/* ---- процесс ---- */
+.process{background:var(--ink);color:var(--paper);margin-top:0}
+.process .sec-head{border-bottom-color:rgba(241,239,232,.3)}
+.process .sec-head h2{color:var(--paper)}
+.process .sec-head p{color:rgba(241,239,232,.62)}
+.tl{margin-top:26px;padding-left:26px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:rgba(85,102,60,.9)}
+.tl li{list-style:none;position:relative;padding:0 0 26px 0}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;
+  border-radius:50%;background:var(--olive);box-shadow:0 0 0 3px var(--ink)}
+.tl b{display:block;font-family:var(--head);font-size:1.16rem;font-weight:700}
+.tl small{display:block;color:rgba(241,239,232,.66);font-size:.9rem;margin-top:5px;max-width:46ch}
+.tl .s{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:#A9BC82;display:block;margin-bottom:6px}
+
+/* ---- марки ---- */
+.marq{overflow:hidden;position:relative;margin-top:22px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq-in{display:flex;width:max-content;gap:0;animation:slide 46s linear infinite}
+.marq.rev .marq-in{animation-direction:reverse;animation-duration:56s}
+.marq-in span{font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--ink2);
+  padding:9px 14px;border-right:1px solid var(--metal);white-space:nowrap}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marq:hover .marq-in{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){ .marq-in{animation:none;flex-wrap:wrap;width:100%} }
+
+/* ---- цифры ---- */
+.facts{display:grid;gap:1px;background:var(--metal);border:1px solid var(--metal);margin-top:26px}
+.facts div{background:var(--card);padding:20px 16px}
+.facts b{display:block;font-family:var(--head);font-size:2rem;line-height:1}
+.facts span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mut);margin-top:8px}
+.facts a{color:var(--olive);text-decoration:none;border-bottom:1px solid currentColor}
+@media (min-width:700px){ .facts{grid-template-columns:repeat(4,1fr)} }
+
+/* ---- контакты ---- */
+.contact{display:grid;gap:16px;margin-top:26px}
+.phones{display:grid;gap:10px}
+.pcard{display:block;padding:14px 16px;background:var(--card);border:1px solid var(--metal);
+  border-radius:4px;text-decoration:none;min-width:0}
+.pcard:hover{border-color:var(--olive)}
+.pcard label{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mut);margin-bottom:.28rem}
+.pcard b{display:block;font-family:var(--head);font-size:1.24rem;word-break:break-word}
+.hrs{margin:0;padding:0;list-style:none;border-top:1px solid var(--metal);margin-top:14px}
+.hrs li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--metal);
+  font-size:.92rem}
+.hrs li span{font-family:var(--mono);font-size:.8rem;color:var(--ink2);white-space:nowrap}
+.hrs li.off span{color:#9A5B4B}
+#map{height:320px;border-radius:4px;border:1px solid var(--metal);margin-top:16px;z-index:0}
+@media (min-width:900px){
+  .contact{grid-template-columns:1fr 1fr;gap:28px}
+  #map{height:420px}
+}
+
+/* ---- финал ---- */
+.final{margin-top:0;background:var(--olive);color:#fff;padding:44px 0}
+.final h2{font-size:clamp(1.7rem,7vw,2.9rem);text-transform:uppercase;max-width:22ch}
+.final p{margin-top:12px;max-width:44ch;color:rgba(255,255,255,.82);font-size:.98rem}
+.final .btn{border-color:#fff;background:#fff;color:var(--olive-d)}
+.final .btn-ghost{background:transparent;color:#fff}
+.final .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+footer{background:var(--ink);color:rgba(241,239,232,.6);padding:26px 0 30px;font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer a{color:rgba(241,239,232,.86);text-decoration:none}
+footer .free{color:#A9BC82;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---- липкая панель ---- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr auto;
+  gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(241,239,232,.97);border-top:1px solid var(--metal);
+  transform:translateY(120%);transition:transform .2s}
+.bar.on{transform:none}
+.bar .btn{min-height:48px}
+.bar .btn-primary{font-size:.9rem}
+.bar .call{width:48px;padding:0;border-radius:50%}
+body{padding-bottom:0}
+@media (min-width:760px){ .bar{display:none} }
+</style>
+</head>
+<body>
+
+<header class="rail">
+  <div class="wrap rail-in">
+    <a class="brand" href="#top">Master Start<span>СТО · Бостандыкский район</span></a>
+    <span class="sp"></span>
+    <a class="rail-tel" href="tel:+77755557520">+7 775 555 75 20</a>
+    <a class="btn btn-primary rail-wa" href="https://wa.me/77755557520">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">улица Катаева, 156 · Алматы</span>
+        <h1>Кузов, ходовая,<br>электрика —<br><em>в одном боксе</em></h1>
+        <p class="lead">СТО в Бостандыкском районе: кузовной ремонт и покраска, ходовая часть, автозвук и шумоизоляция, автоэлектрика и компьютерная диагностика.</p>
+        <div class="btnrow">
+          <a class="btn btn-primary" href="tel:+77755557520">Позвонить</a>
+          <a class="btn btn-ghost" href="https://wa.me/77755557520">WhatsApp</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <img src="img/hero.jpg" alt="Кузовной ремонт в боксе Master Start" width="864" height="1152" fetchpriority="high">
+        <div class="hero-badge">
+          <div><b>4,8</b><i>рейтинг 2ГИС</i></div>
+          <span class="sep"></span>
+          <div><b style="font-size:1.1rem">59 отзывов</b><i>103 оценки</i></div>
+        </div>
+      </figure>
+    </div>
+    <div class="spec">
+      <div><b>4,8 / 5</b><span>рейтинг 2ГИС</span></div>
+      <div><b>103 оценки</b><span>подтверждённый</span></div>
+      <div><b>Пн–Сб 09:00–18:00</b><span>воскресенье — выходной</span></div>
+      <div><b>улица Катаева, 156</b><span>Бостандыкский район</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="raboty">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Что делаем</h2>
+      <p>Четыре направления в одном цеху: не надо ездить по трём адресам за кузовом, подвеской и проводкой.</p>
+    </div>
+    <div class="rows"><a class="row" href="tel:+77755557520"><span class="n">01</span><span><b>Кузовной ремонт</b><small>Покраска, полировка, ремонт вмятин, сварка</small></span><span class="go">записаться →</span></a><a class="row" href="tel:+77755557520"><span class="n">02</span><span><b>Ходовая часть</b><small>Диагностика и ремонт ходовой, проточка тормозных дисков</small></span><span class="go">записаться →</span></a><a class="row" href="tel:+77755557520"><span class="n">03</span><span><b>Автозвук и шумоизоляция</b><small>Установка и ремонт автозвука, шумоизоляция</small></span><span class="go">записаться →</span></a><a class="row" href="tel:+77755557520"><span class="n">04</span><span><b>Электрика и диагностика</b><small>Автосигнализации, электронные системы, компьютерная диагностика, автооптика, климат</small></span><span class="go">записаться →</span></a></div>
+    <div class="gal">
+      <figure class="wide"><img src="img/suspension.jpg" alt="Автомобиль на подъёмнике, ходовая часть" width="1152" height="864" loading="lazy"><figcaption>Ходовая · подъёмник</figcaption></figure>
+      <figure><img src="img/body.jpg" alt="Подготовка кузова к покраске" width="1152" height="864" loading="lazy"><figcaption>Кузов · покраска</figcaption></figure>
+      <figure><img src="img/electric.jpg" alt="Жгут проводки и разъёмы" width="1152" height="864" loading="lazy"><figcaption>Электрика · диагностика</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Как проходит ремонт</h2>
+      <p>Пять шагов от звонка до выдачи — без сюрпризов в счёте.</p>
+    </div>
+    <ul class="tl"><li><span class="s">01</span><b>Звонок</b><small>Говорим по телефону: что случилось, какая машина, когда удобно приехать.</small></li><li><span class="s">02</span><b>Осмотр на месте</b><small>Смотрим узел в боксе, при необходимости — компьютерная диагностика.</small></li><li><span class="s">03</span><b>Смета до работ</b><small>Называем объём и стоимость до начала ремонта, без «потом посчитаем».</small></li><li><span class="s">04</span><b>Ремонт</b><small>Работаем по согласованному списку: кузов и покраска, ходовая, электрика, звук.</small></li><li><span class="s">05</span><b>Проверка и выдача</b><small>Проверяем результат, объясняем, что сделано, отдаём машину.</small></li></ul>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Марки</h2>
+      <p>Работаем с легковыми автомобилями — от Lada до Porsche и Tesla. Список из карточки 2ГИС.</p>
+    </div>
+  </div>
+  <div class="marq"><div class="marq-in"><span>Acura</span><span>Alfa Romeo</span><span>Audi</span><span>Bentley</span><span>BMW</span><span>Brilliance</span><span>Bugatti</span><span>BYD</span><span>Cadillac</span><span>Changan</span><span>Chery</span><span>Chevrolet</span><span>Chrysler</span><span>Citroen</span><span>Dacia</span><span>Daewoo</span><span>Daihatsu</span><span>Datsun</span><span>Dodge</span><span>Dongfeng</span><span>FAW</span><span>Ferrari</span><span>Fiat</span><span>Ford</span><span>Foton</span><span>Geely</span><span>GMC</span><span>Great Wall</span><span>Haima</span><span>Haval</span><span>Hawtai</span><span>Honda</span><span>Hummer</span><span>Hyundai</span><span>Infiniti</span><span>Isuzu</span><span>JAC</span><span>Jaguar</span><span>Jeep</span><span>Kia</span><span>Lada (ВАЗ)</span><span>Lancia</span><span>Land Rover</span><span>Lexus</span><span>Lifan</span><span>Lincoln</span><span>Luxgen</span><span>Maserati</span><span>Maxus</span><span>Mazda</span><span>Mercedes-Benz</span><span>MINI</span><span>Mitsubishi</span><span>Nissan</span><span>Opel</span><span>Peugeot</span><span>Porsche</span><span>Ravon</span><span>Renault</span><span>Rolls-Royce</span><span>Rover</span><span>Saab</span><span>SEAT</span><span>Skoda</span><span>Smart</span><span>SsangYong</span><span>Subaru</span><span>Suzuki</span><span>Tesla</span><span>Tianye</span><span>Toyota</span><span>Volkswagen</span><span>Volvo</span><span>Vortex</span><span>Zotye</span><span>ГАЗ</span><span>ЗАЗ</span><span>ТагАЗ</span><span>УАЗ</span><span>Exeed</span><span>GAC</span><span>OMODA</span><span>Sollers</span><span>Voyah</span><span>Acura</span><span>Alfa Romeo</span><span>Audi</span><span>Bentley</span><span>BMW</span><span>Brilliance</span><span>Bugatti</span><span>BYD</span><span>Cadillac</span><span>Changan</span><span>Chery</span><span>Chevrolet</span><span>Chrysler</span><span>Citroen</span><span>Dacia</span><span>Daewoo</span><span>Daihatsu</span><span>Datsun</span><span>Dodge</span><span>Dongfeng</span><span>FAW</span><span>Ferrari</span><span>Fiat</span><span>Ford</span><span>Foton</span><span>Geely</span><span>GMC</span><span>Great Wall</span><span>Haima</span><span>Haval</span><span>Hawtai</span><span>Honda</span><span>Hummer</span><span>Hyundai</span><span>Infiniti</span><span>Isuzu</span><span>JAC</span><span>Jaguar</span><span>Jeep</span><span>Kia</span><span>Lada (ВАЗ)</span><span>Lancia</span><span>Land Rover</span><span>Lexus</span><span>Lifan</span><span>Lincoln</span><span>Luxgen</span><span>Maserati</span><span>Maxus</span><span>Mazda</span><span>Mercedes-Benz</span><span>MINI</span><span>Mitsubishi</span><span>Nissan</span><span>Opel</span><span>Peugeot</span><span>Porsche</span><span>Ravon</span><span>Renault</span><span>Rolls-Royce</span><span>Rover</span><span>Saab</span><span>SEAT</span><span>Skoda</span><span>Smart</span><span>SsangYong</span><span>Subaru</span><span>Suzuki</span><span>Tesla</span><span>Tianye</span><span>Toyota</span><span>Volkswagen</span><span>Volvo</span><span>Vortex</span><span>Zotye</span><span>ГАЗ</span><span>ЗАЗ</span><span>ТагАЗ</span><span>УАЗ</span><span>Exeed</span><span>GAC</span><span>OMODA</span><span>Sollers</span><span>Voyah</span></div></div>
+  <div class="marq rev"><div class="marq-in"><span>Voyah</span><span>Sollers</span><span>OMODA</span><span>GAC</span><span>Exeed</span><span>УАЗ</span><span>ТагАЗ</span><span>ЗАЗ</span><span>ГАЗ</span><span>Zotye</span><span>Vortex</span><span>Volvo</span><span>Volkswagen</span><span>Toyota</span><span>Tianye</span><span>Tesla</span><span>Suzuki</span><span>Subaru</span><span>SsangYong</span><span>Smart</span><span>Skoda</span><span>SEAT</span><span>Saab</span><span>Rover</span><span>Rolls-Royce</span><span>Renault</span><span>Ravon</span><span>Porsche</span><span>Peugeot</span><span>Opel</span><span>Nissan</span><span>Mitsubishi</span><span>MINI</span><span>Mercedes-Benz</span><span>Mazda</span><span>Maxus</span><span>Maserati</span><span>Luxgen</span><span>Lincoln</span><span>Lifan</span><span>Lexus</span><span>Land Rover</span><span>Lancia</span><span>Lada (ВАЗ)</span><span>Kia</span><span>Jeep</span><span>Jaguar</span><span>JAC</span><span>Isuzu</span><span>Infiniti</span><span>Hyundai</span><span>Hummer</span><span>Honda</span><span>Hawtai</span><span>Haval</span><span>Haima</span><span>Great Wall</span><span>GMC</span><span>Geely</span><span>Foton</span><span>Ford</span><span>Fiat</span><span>Ferrari</span><span>FAW</span><span>Dongfeng</span><span>Dodge</span><span>Datsun</span><span>Daihatsu</span><span>Daewoo</span><span>Dacia</span><span>Citroen</span><span>Chrysler</span><span>Chevrolet</span><span>Chery</span><span>Changan</span><span>Cadillac</span><span>BYD</span><span>Bugatti</span><span>Brilliance</span><span>BMW</span><span>Bentley</span><span>Audi</span><span>Alfa Romeo</span><span>Acura</span><span>Voyah</span><span>Sollers</span><span>OMODA</span><span>GAC</span><span>Exeed</span><span>УАЗ</span><span>ТагАЗ</span><span>ЗАЗ</span><span>ГАЗ</span><span>Zotye</span><span>Vortex</span><span>Volvo</span><span>Volkswagen</span><span>Toyota</span><span>Tianye</span><span>Tesla</span><span>Suzuki</span><span>Subaru</span><span>SsangYong</span><span>Smart</span><span>Skoda</span><span>SEAT</span><span>Saab</span><span>Rover</span><span>Rolls-Royce</span><span>Renault</span><span>Ravon</span><span>Porsche</span><span>Peugeot</span><span>Opel</span><span>Nissan</span><span>Mitsubishi</span><span>MINI</span><span>Mercedes-Benz</span><span>Mazda</span><span>Maxus</span><span>Maserati</span><span>Luxgen</span><span>Lincoln</span><span>Lifan</span><span>Lexus</span><span>Land Rover</span><span>Lancia</span><span>Lada (ВАЗ)</span><span>Kia</span><span>Jeep</span><span>Jaguar</span><span>JAC</span><span>Isuzu</span><span>Infiniti</span><span>Hyundai</span><span>Hummer</span><span>Honda</span><span>Hawtai</span><span>Haval</span><span>Haima</span><span>Great Wall</span><span>GMC</span><span>Geely</span><span>Foton</span><span>Ford</span><span>Fiat</span><span>Ferrari</span><span>FAW</span><span>Dongfeng</span><span>Dodge</span><span>Datsun</span><span>Daihatsu</span><span>Daewoo</span><span>Dacia</span><span>Citroen</span><span>Chrysler</span><span>Chevrolet</span><span>Chery</span><span>Changan</span><span>Cadillac</span><span>BYD</span><span>Bugatti</span><span>Brilliance</span><span>BMW</span><span>Bentley</span><span>Audi</span><span>Alfa Romeo</span><span>Acura</span></div></div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Цифры вместо обещаний</h2>
+      <p>Прайса в 2ГИС у фирмы нет — поэтому цену называем до работ, после осмотра, а не «от» в объявлении.</p>
+    </div>
+    <div class="facts">
+      <div><b>4,8</b><span>рейтинг 2ГИС</span></div>
+      <div><b>103 оценки</b><span>подтверждённый рейтинг</span></div>
+      <div><b>59 отзывов</b><span><a href="https://2gis.kz/almaty/firm/9429940001071861/tab/reviews">читать в 2ГИС →</a></span></div>
+      <div><b style="font-size:1.1rem;line-height:1.3">Карта · наличные · банк · QR</b><span>способы оплаты</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Контакты</h2>
+      <p>улица Катаева, 156, Бостандыкский район. Три номера — по направлению работ.</p>
+    </div>
+    <div class="contact">
+      <div>
+        <div class="phones"><a class="pcard" href="tel:+77755557520"><label>отдел малярных работ</label><b>+7 775 555 75 20</b></a><a class="pcard" href="tel:+77074305824"><label>автоэлектрик</label><b>+7 707 430 58 24</b></a><a class="pcard" href="tel:+77479013147"><label>автослесарь</label><b>+7 747 901 31 47</b></a></div>
+        <ul class="hrs"><li><b style="font-weight:600">Понедельник</b><span>09:00–18:00</span></li><li><b style="font-weight:600">Вторник</b><span>09:00–18:00</span></li><li><b style="font-weight:600">Среда</b><span>09:00–18:00</span></li><li><b style="font-weight:600">Четверг</b><span>09:00–18:00</span></li><li><b style="font-weight:600">Пятница</b><span>09:00–18:00</span></li><li><b style="font-weight:600">Суббота</b><span>09:00–18:00</span></li><li class="off"><b style="font-weight:600">Воскресенье</b><span>выходной</span></li></ul>
+        <div class="btnrow">
+          <a class="btn btn-primary" href="https://wa.me/77755557520">Написать в WhatsApp</a>
+          <a class="btn btn-ghost" href="https://2gis.kz/almaty/firm/9429940001071861" target="_blank" rel="noopener">Карточка 2ГИС</a>
+        </div>
+      </div>
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Скажите, что с машиной — назовём цену до работ</h2>
+    <p>Звоните в рабочее время, Пн–Сб с 09:00 до 18:00. Малярный цех, автоэлектрик и автослесарь — на одном адресе.</p>
+    <div class="btnrow" style="max-width:420px">
+      <a class="btn" href="tel:+77755557520">+7 775 555 75 20</a>
+      <a class="btn btn-ghost" href="https://wa.me/77755557520">WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Master Start · СТО · Алматы, улица Катаева, 156</span>
+    <span><a href="https://2gis.kz/almaty/firm/9429940001071861" target="_blank" rel="noopener">2ГИС</a> · <a href="https://instagram.com/_ms_service" target="_blank" rel="noopener">Instagram</a></span>
+    <span class="free">Сайт создан бесплатно · FNT AI</span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-primary" href="https://wa.me/77755557520">Написать в WhatsApp</a>
+  <a class="btn btn-ghost call" href="tel:+77755557520" aria-label="Позвонить">☎</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  addEventListener('scroll', function(){
+    if (scrollY > innerHeight * 0.7) bar.classList.add('on'); else bar.classList.remove('on');
+  }, {passive:true});
+
+  var map = L.map('map', {scrollWheelZoom:false}).setView([43.233403, 76.891635], 16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:19, attribution:'© OpenStreetMap'
+  }).addTo(map);
+  L.marker([43.233403, 76.891635]).addTo(map)
+    .bindPopup('<b>Master Start</b><br>улица Катаева, 156');
+  setTimeout(function(){ map.invalidateSize(); }, 600);
+})();
+</script>
+</body>
+</html>
